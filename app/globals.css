@@ -1,0 +1,67 @@
+:root {
+  --ink: #0f2a2a;
+  --ink-soft: #1a3d3d;
+  --muted: #5a6e6a;
+  --sand: #f3ebe0;
+  --sand-deep: #e4d5c3;
+  --foam: #faf6f0;
+  --teal: #0d5c56;
+  --teal-deep: #084540;
+  --saffron: #d4a017;
+  --saffron-soft: #f0d78c;
+  --coral: #c45c3e;
+  --line: rgba(13, 92, 86, 0.18);
+  --err: #9b2c2c;
+  --err-bg: #fdf0ee;
+  --shadow: 0 18px 50px rgba(8, 69, 64, 0.12);
+  --radius: 2px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: var(--ink);
+  background-color: var(--sand);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 0% 0%, rgba(212, 160, 23, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 10%, rgba(13, 92, 86, 0.16), transparent 50%),
+    linear-gradient(165deg, #f7f1e8 0%, #e8dccb 48%, #d9cfc0 100%),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 11px,
+      rgba(13, 92, 86, 0.03) 11px,
+      rgba(13, 92, 86, 0.03) 12px
+    );
+  background-attachment: fixed;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+::selection {
+  background: rgba(212, 160, 23, 0.35);
+}
