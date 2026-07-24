@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    if (buffer.length === 0) {
+    if (buffer.length === 0)  {
       return NextResponse.json({ error: "Le fichier PDF est vide." }, { status: 400 });
     }
 
