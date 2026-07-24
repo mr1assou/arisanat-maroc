@@ -4,10 +4,6 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 const UNRELATED_MESSAGE = "Please enter a PDF related to artisanat maroc.";
 
 // Vision-capable model so scanned / image-only PDFs can be read
@@ -57,12 +53,15 @@ async function tryExtractText(buffer: Buffer): Promise<string> {
 
 export async function POST(req: NextRequest) {
   try {
-    if (!process.env.OPENAI_API_KEY) {
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) {
       return NextResponse.json(
-        { error: "Missing OPENAI_API_KEY. Add it to your .env file." },
+        { error: "Missing OPENAI_API_KEY. Add it in Vercel Environment Variables." },
         { status: 500 }
       );
     }
+
+    const openai = new OpenAI({ apiKey });
 
     const formData = await req.formData();
     const file = formData.get("file");
